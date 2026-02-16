@@ -1,0 +1,296 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:Georgia, 'Tmes New Roman', Times, serif;
+
+
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background:linear-gradient(to top, rgba(0,0,0,0.5)50% , rgba(0,0,0,0.5)50%), url(q.jpg) no-repeat;
+    background-size: cover;
+    background-position: center;
+
+}
+
+header {
+    position:fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 100px;
+    /* background: rgb(89, 64, 28); */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+    text-transform:capitalize ;
+
+
+}
+.logo {
+    font-size: 3em;
+    color: rgb(239, 155, 0);
+    user-select: none;/*بتخلي السهم مستغيرش لما تقف على الكلمه*/
+}
+.nav a {
+    position: relative;
+    font-size:1.8em;
+    color: wheat;
+    text-decoration:none;
+    font-weight: 700;
+    margin-left: 45px;
+
+}
+
+
+.nav a::after{
+    content: '';
+    position:absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 5px;
+    background: rgb(228, 152, 10);
+    border-radius: 5px;
+    transform-origin: left;/*===//عند وضع المؤشر دي بتقولك هيظهر من اليمين ولا الشمال ودي بتكون البدايه*/
+    transform: scaleX(0);/*بتخلي الشريط مخفي عشان لما تدوس عليه يظهر*/
+    transition:transform .8s;/*للتحكم في الهوفر يعني طريقه اظهار الشريط بالثواني*/
+}
+.nav a:hover:after{
+    transform: scaleX(1);/*حطينا قيمه1 ودي بتتحكم في الامتداد الخاص بالخط ال تحت الكلمة*/
+    transform-origin: right;/*ودي بتكون النهايه بعد ما المؤشر يروح*/
+
+}
+
+
+.nav .btnLogin-popup {
+    width:130px;
+    height: 50px;
+    background: transparent;/*بتخلي المربع شفاف الخلفيه يعني*/
+    outline: none;
+    border-radius:10px;
+    cursor: pointer;
+    font-size:1.5em;
+    color: wheat;
+    font-weight: 600;/*للتكم في تخانه الخط    التحكم في البولد يعني*/
+    margin-left: 80px;/*عشان نتحكم في بعدها او قربها من النصوص ال جنبيها*/
+    
+    transition:4s;
+    
+}
+
+.nav .btnLogin-popup:hover {
+    color: orange;
+    font-size:1.8em;
+    transition:1s;
+
+}
+
+
+.wrapper{
+    position: relative;
+    width: 400px;
+    height: 440px;
+    background:transparent;
+    border: 2px solid rgb(94, 67, 67);
+    border-radius: 30px;
+    backdrop-filter:blur(20px);/*للتحكم في بلور المربع*/
+    box-shadow: 0 0 30px orange ;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    /*بتخفي اي عنصر بيخرج برا المربع المحدد*/
+    transition: transform .6s ease ,height .2s ease;
+    transform: scale(0);
+ 
+}
+.wrapper.active-popup{
+    transform: scale(1);
+}
+
+.wrapper.active{
+    height: 520px;
+}
+
+.wrapper .from-boxlogin{
+    width: 100%;
+    padding: 40px;
+
+}
+
+.wrapper .from-boxlogin{
+    transition:transform .18 ease;
+    transform: translateX(0);
+
+}
+.wrapper.active .from-boxlogin{
+    transition: none;
+    transform: translateX(-400px);
+}
+
+.wrapper .from-box.register{
+    position:absolute;
+    transition: none;
+    transform: translateX(400px);
+}
+
+
+.wrapper.active .from-box.register{
+    transition:transform .18 ease;
+    transform: translateX(0);
+
+}
+
+
+.wrapper .icon-close{
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    width: 40px;
+    height: 49px;
+    background:rgb(255, 166, 0) ;
+    font-size: 2em;
+    color:rgb(25, 18, 5) ;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom-left-radius: 20px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.from-boxlogin h2{
+    font-size: 3.9em;
+    color: wheat;
+    text-align: center;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+
+}
+
+.from-box.register h2{
+    font-size: 3em;
+    color: wheat;
+    text-align: center;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+}
+
+.input-box{
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border-bottom: 2px solid wheat;
+    margin: 20px;
+}
+
+.input-box label{
+    position: absolute;
+    top: 50%;
+    left:5px;
+    transform: translateY(-50%);
+    font-size: 1em;
+    color: wheat;
+    font-weight: 500;
+    pointer-events: none;
+    transition: .9s;
+}
+.input-box input:focus~label,/* بنستخدمها عشام لما نضغط الكلمة تطلع او تنزل زي مااجنا عاوزين*/
+.input-box input:valid~label{
+    top: -5px;
+}
+.input-box input{
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1.3em;
+    font-weight: 600;
+    padding: 0 35px 0 5px;
+
+}
+
+.input-box .icon{
+    position: absolute;
+    right: 8px;
+    font-size: 1.2em;
+    color: rgb(226, 150, 10);
+
+}
+
+.remember-forgot{
+    font-size: .9em;
+    color: orange;
+    font-weight:590;
+    margin: 30px 0px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.remember-forgot label input{
+    accent-color: orange
+    margin-right: 2px;
+    
+}
+
+.remember-forgot a{
+    text-decoration: none;
+    transition: .8s;
+    color: wheat;
+}
+.remember-forgot a:hover{
+    text-decoration: underline;
+    color: orange;
+    font-size: 1.1em;
+    transition: 1s;
+
+}
+.btn{
+    width: 100%;
+    height: 45px;
+    background:wheat;
+    border: none;
+    outline: none;
+    border-radius: 22px;
+    cursor: pointer;
+    font-size: 1.3em;
+    font-weight: 850;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+}
+.btn:hover{
+    color: orange;
+    margin:9px ;
+    background: rgba(7, 9, 7, 0.51);
+    transition: 1s;
+}
+.login-register{
+    font-size: .9em;
+    color: wheat;
+    font-weight: 500;
+    text-align: center;
+    margin: 25px 0 10px;
+}
+.login-register p a{
+    color: wheat;
+    text-decoration: none;
+    font-weight: 600;
+
+}
+.login-register p a:hover{
+    text-decoration: underline;
+    color: orange;
+    font-size: 1.1em;
+    margin:12px ;
+    transition: 1s;
+}
+.from-box.register .input-box{
+    margin: 1px;
+}
